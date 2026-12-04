@@ -1,0 +1,12 @@
+bin/
+obj/
+dist/
+.appdata/
+.dotnet-home/
+.nuget/
+installer/payload.zip
+
+# Autodesk reference assemblies borrowed from other machines. Not ours to commit,
+# and large - they exist only so this machine can build for a release it does not have.
+refs/
+!refs/README.txt

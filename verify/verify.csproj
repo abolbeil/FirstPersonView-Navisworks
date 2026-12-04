@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline logic tests for the plugin. Stubs.cs stands in for the Navisworks and WinForms
+    APIs so the maths and state machines can be compiled and executed without Navisworks
+    installed. Run it with:
+
+        dotnet run [space] [dash][dash]project verify\verify.csproj
+
+    (spelled out because an XML comment cannot contain a double hyphen)
+
+    The target framework follows whichever .NET SDK you have, so the reference packs are
+    already on disk and nothing needs downloading. Override with
+    -p:TargetFramework=net8.0 if you ever need a specific one.
+  -->
+
+  <PropertyGroup>
+    <_SdkMajor>$(BundledNETCoreAppPackageVersion.Split('.')[0])</_SdkMajor>
+    <TargetFramework Condition="'$(_SdkMajor)' != ''">net$(_SdkMajor).0</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net8.0</TargetFramework>
+
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Codex.Navisworks.FirstPerson</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0067;CS0169;CS0649;CS8618;CS0414</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Stubs.cs" />
+    <Compile Include="Tests.cs" />
+    <Compile Include="../src/FirstPersonPanel.cs" />
+    <Compile Include="../src/InputBlocker.cs" />
+    <Compile Include="../src/SectionOverlay.cs" />
+    <Compile Include="../src/ModelActions.cs" />
+    <Compile Include="../src/ViewCentre.cs" />
+    <Compile Include="../src/ViewDirection.cs" />
+    <Compile Include="../src/TypingGuard.cs" />
+    <Compile Include="../src/SectionPlaneController.cs" />
+    <Compile Include="../src/FirstPersonCommand.cs" />
+    <Compile Include="../src/DepthPick.cs" />
+    <Compile Include="../src/PluginSettings.cs" />
+    <Compile Include="../src/KeyConflicts.cs" />
+    <Compile Include="../src/KeyBindings.cs" />
+    <Compile Include="../src/FirstPersonAutoStart.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,82 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Codex.Navisworks.FirstPerson</RootNamespace>
+    <AssemblyName>Codex.Navisworks.FirstPerson</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- Override on the command line to build against a different release, e.g.
+       dotnet build -c Release -p:NavisworksDir="C:\Program Files\Autodesk\Navisworks Manage 2026" -->
+  <PropertyGroup>
+    <NavisworksDir Condition="'$(NavisworksDir)' == ''">C:\Program Files\Autodesk\Navisworks Manage 2024</NavisworksDir>
+  </PropertyGroup>
+
+  <!--
+    WHAT IS NOT PART OF THE PLUGIN.
+
+    An SDK-style project globs **/*.cs, so every folder of C# added to this repo joins this
+    compilation unless it is excluded here. Three do not belong, and each broke the build
+    when it was not listed:
+
+      verify/     stubs the Navisworks and WinForms APIs so the logic can be unit tested
+                  without Navisworks. Compiling the stubs into the plugin would duplicate
+                  every Navisworks type.
+      installer/  a separate net48 executable with its own Main and its own references.
+                  Left in, its Harness.cs failed with "the type ZipArchive could not be
+                  found" - in the middle of a plugin build, for a file that is not part of
+                  the plugin.
+      obj/, bin/  the SDK excludes the CURRENT intermediate and output paths automatically,
+                  and only those. This project now builds each Navisworks release into its
+                  own obj\v21, obj\v22, obj\v23 - which left the older obj\Release from a
+                  previous layout un-excluded, so its generated AssemblyInfo.cs was compiled
+                  in alongside the real one and produced eight CS0579 "duplicate attribute"
+                  errors. Stale build output must never be able to join a build.
+
+    DefaultItemExcludes rather than Compile Remove, because it covers Compile, None and
+    EmbeddedResource in one place - a new folder should not have to be excluded three times.
+  -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);verify\**;installer\**;obj\**;bin\**;dist\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="verify/**;installer/**;obj/**;bin/**;dist/**" />
+    <None Remove="verify/**;installer/**;obj/**;bin/**;dist/**" />
+  </ItemGroup>
+
+  <!-- Ribbon icons. Navisworks resolves AddInPlugin's Icon/LargeIcon as loose files
+       relative to the folder holding the DLL, so they have to sit beside it in the output
+       and, after build.ps1 copies them, beside it in Contents\v21 as well. They are not
+       embedded resources - embedding them would make the paths unresolvable. -->
+  <ItemGroup>
+    <None Include="Resources\*.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Resources\%(Filename)%(Extension)</Link>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Autodesk.Navisworks.Api">
+      <HintPath>$(NavisworksDir)\Autodesk.Navisworks.Api.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Section planes go through the COM API: it is the only route attested to work
+         unchanged across Navisworks 2022 to 2026. -->
+    <Reference Include="Autodesk.Navisworks.ComApi">
+      <HintPath>$(NavisworksDir)\Autodesk.Navisworks.ComApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Autodesk.Navisworks.Interop.ComApi">
+      <HintPath>$(NavisworksDir)\Autodesk.Navisworks.Interop.ComApi.dll</HintPath>
+      <Private>false</Private>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+  </ItemGroup>
+</Project>

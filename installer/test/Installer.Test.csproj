@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The SAME installer source, compiled and run as net8.0 so the logic can be exercised
+    without a Windows machine.
+
+    This exists because the installer is the piece nobody can test by using it: if it is
+    broken, the person it is broken for is the person who cannot install anything. Shipping
+    it on hope is exactly the mistake that cost this project a full round trip with the
+    PowerShell scripts, so the payload reader, the release detection, the machine scan and
+    the build-stamp reader all get run here on real data before the net48 build is packed.
+  -->
+
+  <PropertyGroup>
+    <!--
+      FOLLOW THE INSTALLED SDK, do not pin a version.
+
+      This said net8.0, and NuGet.Config next door clears every package source on
+      purpose - these tests must run with no network. On a machine whose SDK is not
+      8.0 the 8.0 reference packs are neither installed nor downloadable, and restore
+      fails with four NU1100 lines that name a package rather than the real problem.
+
+      Whichever SDK is present already ships its own targeting pack, so asking for
+      that one needs nothing fetched. verify.csproj has done this from the start; this
+      project was simply never brought into line, and it went unnoticed until the
+      publish step started running both suites.
+    -->
+    <_SdkMajor>$(BundledNETCoreAppPackageVersion.Split('.')[0])</_SdkMajor>
+    <TargetFramework Condition="'$(_SdkMajor)' != ''">net$(_SdkMajor).0</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Codex.FirstPersonView.Installer.Test</RootNamespace>
+    <AssemblyName>installer-test</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <StartupObject>Codex.FirstPersonView.Installer.Test.Harness</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Setup.cs" />
+    <Compile Include="Harness.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,144 @@
+# Codex First Person View - Navisworks API manifest
+#
+# Every Navisworks type and member the plugin actually uses. Generated from verify/Stubs.cs
+# intersected with src/*.cs: the stubs are the contract the plugin compiles against, and the
+# intersection removes the harness scaffolding (fake picks, event raisers) that has no
+# counterpart in the real API and would report failures meaning nothing.
+#
+# Verified in full against Autodesk.Navisworks.Api 21.0.0.0, ComApi 21.0.0.0 and
+# Interop.ComApi 21.0.0.0 as shipped in Navisworks Manage 2024: 34 of 34 types and 83 of 83
+# members present.
+#
+# Check-ApiCompatibility.ps1 reads this file and answers the only question that matters for a
+# new release - "does everything this plugin needs still exist?" - against whichever
+# Navisworks versions are installed on the machine it runs on.
+#
+# Matched on SIMPLE type name, deliberately. Autodesk move types between namespaces between
+# releases far more readily than they rename or remove them, and a namespace move is not a
+# breaking change for source that reaches the type through a using directive.
+#
+#   T <Type>            a type that must exist
+#   M <Type>.<Member>   a method, property, field, enum value or event on it
+#
+T Point3D
+M Point3D.X
+M Point3D.Y
+M Point3D.Z
+T Vector3D
+M Vector3D.Cross
+M Vector3D.IsZero
+M Vector3D.Normalize
+M Vector3D.UnitZ
+M Vector3D.X
+M Vector3D.Y
+M Vector3D.Z
+M Vector3D.Zero
+T Color
+M Color.B
+M Color.FromByteRGB
+M Color.G
+M Color.R
+M Color.Red
+T Point2D
+M Point2D.Origin
+M Point2D.X
+M Point2D.Y
+T TextFontInfo
+T Graphics
+M Graphics.BeginWindowContext
+M Graphics.Color
+M Graphics.Cuboid
+M Graphics.EndWindowContext
+M Graphics.Line
+M Graphics.LineWidth
+M Graphics.Text2D
+M Graphics.WindowHeight
+M Graphics.WindowWidth
+T VariantData
+M VariantData.IsDateTime
+M VariantData.IsDisplayString
+M VariantData.IsIdentifierString
+M VariantData.ToDateTime
+M VariantData.ToDisplayString
+M VariantData.ToIdentifierString
+T DataProperty
+M DataProperty.DisplayName
+M DataProperty.Name
+M DataProperty.Value
+T Matrix3
+M Matrix3.Get
+T ModelItem
+M ModelItem.BoundingBox
+M ModelItem.Children
+M ModelItem.ClassDisplayName
+M ModelItem.DisplayName
+M ModelItem.FindFirstObjectAncestor
+M ModelItem.HasGeometry
+M ModelItem.IsComposite
+M ModelItem.IsHidden
+M ModelItem.IsInsert
+M ModelItem.IsLayer
+M ModelItem.Parent
+M ModelItem.PropertyCategories
+T ModelItemCollection
+T SavedViewpoint
+T Model
+T CameraMode
+T Tool
+T ViewRedrawRequests
+T NativeHandle
+M NativeHandle.Dispose
+T Viewpoint
+M Viewpoint.AlignDirection
+M Viewpoint.AlignUp
+M Viewpoint.AngularSpeed
+M Viewpoint.CreateCopy
+M Viewpoint.FocalDistance
+M Viewpoint.HasFocalDistance
+M Viewpoint.LinearSpeed
+M Viewpoint.Position
+M Viewpoint.Rotation
+M Viewpoint.Tool
+M Viewpoint.ViewerCameraMode
+T View
+M View.EndInteractive
+M View.GetClippingPlanes
+M View.Height
+M View.PickItemFromPoint
+M View.PickItemsFromRectangle
+M View.ProjectPoint
+M View.RequestDelayedRedraw
+M View.StartInteractive
+M View.Width
+T Document
+M Document.ActiveView
+M Document.BeginTransaction
+M Document.CurrentSelection
+M Document.CurrentViewpoint
+M Document.IsClear
+M Document.Models
+M Document.SavedViewpoints
+M Document.Tool
+T DocumentEventArgs
+M DocumentEventArgs.Document
+T Application
+M Application.ActiveDocument
+M Application.DocumentAdded
+M Application.Gui
+M Application.IsAutomated
+M Application.Plugins
+T AddInLocation
+T Plugin
+T AddInPlugin
+T DockPanePlugin
+M DockPanePlugin.Visible
+T EventWatcherPlugin
+T RenderPlugin
+T DockPanePluginRecord
+T nwEObjectType
+T InwLUnitVec3f
+T InwLPlane3f
+T InwOaClipPlane
+T InwClippingPlaneColl2
+T ComApiBridge
+M ComApiBridge.State
